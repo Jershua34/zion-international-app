@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html class="h-full" lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>Iglesia ZION Quepos | El Lugar de su Presencia</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Sitio oficial de la Iglesia ZION en Quepos, Costa Rica. Una casa de fe, adoración y Palabra dirigida por el Apóstol Andrey y la Pastora Yansy."/>
+  <meta name="theme-color" content="#0A0A0F"/>
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  
+  <!-- Tailwind CSS & Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "var(--primary-color, #D4AF37)",
+            "surface": "var(--card-bg-color, #12121A)",
+            "background": "var(--body-bg-color, #0A0A0F)",
+            "on-surface": "#e0e2eb",
+            "on-background": "#e0e2eb",
+            "surface-dim": "#10131a",
+            "outline-variant": "rgba(212, 175, 55, 0.15)",
+            "error": "#ffb4ab",
+            "error-container": "#93000a"
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem"
+          },
+          fontFamily: {
+            "body": ["Inter", "sans-serif"],
+            "headline": ["Cinzel", "serif"]
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom CSS stylesheet link -->
+  <link href="css/style.css" rel="stylesheet"/>
+</head>
+<body class="bg-[#111] text-on-surface h-full overflow-hidden flex items-center justify-center">
+
+  <!-- Main Mobile Container (Centered on Desktop) -->
+  <div id="phone-frame" class="w-full max-w-[430px] h-full bg-[#0A0A0F] shadow-2xl relative flex flex-col overflow-hidden border-0 md:border-8 md:border-neutral-800 md:rounded-[36px]">
+    
+    <!-- Particle Background -->
+    <canvas id="particles" class="absolute inset-0 pointer-events-none z-0"></canvas>
+    
+    <!-- Radial Ambient Glow -->
+    <div id="bg-glow" class="absolute pointer-events-none z-0"></div>
+
+    <!-- Header -->
+    <header class="h-16 flex items-center justify-between px-6 border-b border-primary/10 bg-black/40 backdrop-blur-md sticky top-0 z-40">
+      <div class="flex items-center gap-3">
+        <img alt="ZION Logo" class="h-9 w-9 object-contain rounded-lg border border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOQpfP7jjArK5eB-1uySEQwAdrrAYYPdn-bF5BoFC320aeVGwVOaRlNWTXmLZ8VLleXGRaLJkM8MJpLqItxj6Fn722Vmg675CvOasL5yXV4eL_OC90--pOzfIltYeGmFlbaWH-aE9aF6X6IyHdi96ZyliZ-hX6NDwE_w3enY0-7jcCZn7Aq0GLO0pGwBaRxvKNXPYMsXr0uyPr1sF_A7rpsBNFUXgIWCGtT2H8kHU8Im3SqlkIJtaqW-5H1ESg6O4XqdYGy8BAXANC"/>
+        <span class="font-headline text-lg tracking-wider text-primary" id="site-logo-text">ZION</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="pwa-install-btn" class="hidden text-primary/80 hover:text-primary p-2 rounded-full glass-card transition-all" aria-label="Instalar App">
+          <i class="fa-solid fa-download"></i>
+        </button>
+        <button class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-primary/70 hover:text-primary transition-all active:scale-90" onclick="showView('admin')" aria-label="Panel de Administración">
+          <i class="fa-solid fa-user-gear"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Screens Container -->
+    <main class="flex-1 relative overflow-hidden z-10" id="app-container">
+      
+      <!-- 1. Inicio View -->
+      <section class="view-screen active" id="view-home">
+        <div class="px-5 py-4 space-y-6">
+          
+          <!-- Hero Section -->
+          <div class="rounded-2xl overflow-hidden relative h-64 shadow-2xl flex flex-col justify-end p-5 bg-cover bg-center" style="background-image: linear-gradient(180deg, rgba(10,10,15,0.1) 0%, rgba(10,10,15,0.95) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCOQpfP7jjArK5eB-1uySEQwAdrrAYYPdn-bF5BoFC320aeVGwVOaRlNWTXmLZ8VLleXGRaLJkM8MJpLqItxj6Fn722Vmg675CvOasL5yXV4eL_OC90--pOzfIltYeGmFlbaWH-aE9aF6X6IyHdi96ZyliZ-hX6NDwE_w3enY0-7jcCZn7Aq0GLO0pGwBaRxvKNXPYMsXr0uyPr1sF_A7rpsBNFUXgIWCGtT2H8kHU8Im3SqlkIJtaqW-5H1ESg6O4XqdYGy8BAXANC');" id="home-hero-bg">
+            <span class="inline-block self-start bg-primary/10 border border-primary/30 text-primary text-[9px] uppercase tracking-widest font-bold px-3 py-1 rounded-full mb-2 animate-pulse" id="home_badgeText_el">Una casa donde a Dios se le honra</span>
+            <h1 class="text-3xl text-white font-headline tracking-wide mb-1" id="home_heroTitle_el">Iglesia ZION</h1>
+            <p class="text-on-surface-variant/80 text-xs leading-relaxed" id="home_heroSubtitle_el">Somos una familia de fe comprometida con la adoración, la Palabra y el servicio. Hay un lugar para ti.</p>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="showView('newhere')" class="bg-primary text-black font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all shadow-md shadow-primary/20 text-xs">
+              <i class="fa-solid fa-user-plus"></i> SOY NUEVO
+            </button>
+            <button onclick="showView('prayer')" class="bg-surface border border-primary/20 text-primary font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:bg-primary/10 active:scale-95 transition-all text-xs">
+              <i class="fa-solid fa-hands-praying"></i> PEDIR ORACIÓN
+            </button>
+          </div>
+
+          <!-- Schedule Section -->
+          <div class="glass-card p-5 rounded-2xl">
+            <h2 class="text-base text-primary mb-4 font-headline uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-calendar-days text-sm"></i> Horarios de Cultos
+            </h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead>
+                  <tr class="border-b border-primary/10 text-primary uppercase font-bold text-[9px] tracking-wider">
+                    <th class="pb-2 w-1/4">Día</th>
+                    <th class="pb-2 w-1/2">Actividad</th>
+                    <th class="pb-2 w-1/4 text-right">Horario</th>
+                  </tr>
+                </thead>
+                <tbody id="home-schedules-body" class="divide-y divide-white/5 text-on-surface-variant">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- What to Expect Cards -->
+          <div class="space-y-4">
+            <h2 class="text-base text-primary font-headline uppercase tracking-wider">¿Qué esperar en tu visita?</h2>
+            
+            <div class="glass-card p-4 rounded-xl flex gap-4 items-start">
+              <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0"><i class="fa-solid fa-music"></i></div>
+              <div>
+                <h3 class="text-xs font-bold text-white mb-1" id="home_expectAdorationTitle_el">Adoración genuina</h3>
+                <p class="text-[11px] text-on-surface-variant/80 leading-relaxed" id="home_expectAdorationDesc_el">Un ambiente donde la presencia de Dios es la prioridad y cada canción es un encuentro.</p>
+              </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-xl flex gap-4 items-start">
+              <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0"><i class="fa-solid fa-book-open"></i></div>
+              <div>
+                <h3 class="text-xs font-bold text-white mb-1" id="home_expectWordTitle_el">Palabra que edifica</h3>
+                <p class="text-[11px] text-on-surface-variant/80 leading-relaxed" id="home_expectWordDesc_el">Enseñanza clara y aplicable que te ayuda a crecer en tu fe y en tu vida diaria.</p>
+              </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-xl flex gap-4 items-start">
+              <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0"><i class="fa-solid fa-users"></i></div>
+              <div>
+                <h3 class="text-xs font-bold text-white mb-1" id="home_expectCommunityTitle_el">Comunidad real</h3>
+                <p class="text-[11px] text-on-surface-variant/80 leading-relaxed" id="home_expectCommunityDesc_el">Personas que te reciben, te acompañan y caminan contigo en cada etapa.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Section -->
+          <div class="glass-card p-5 rounded-2xl text-center space-y-4">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto text-xl">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-bold text-sm text-white">Nuestra Ubicación</h3>
+              <p class="text-xs text-on-surface-variant leading-relaxed">Te esperamos en Quepos, Puntarenas, Costa Rica (Frente al Estadio).</p>
+            </div>
+            <a id="home-direction-btn" class="w-full flex items-center justify-center gap-2 bg-primary text-black font-bold py-3 rounded-xl hover:brightness-110 active:scale-95 transition-all text-xs" href="https://maps.google.com/?q=Quepos,Puntarenas,Costa+Rica" target="_blank">
+              ¿CÓMO LLEGAR?
+            </a>
+          </div>
+
+        </div>
+      </section>
+      
+      <!-- 2. Soy Nuevo View -->
+      <section class="view-screen" id="view-newhere">
+        <div class="px-6 py-6 space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl text-primary font-headline">Conectemos</h2>
+            <p class="text-on-surface-variant text-xs">Completa tu registro una única vez para identificarte en toda la aplicación.</p>
+          </div>
+
+          <!-- Registration Form -->
+          <form class="space-y-5" id="visitor-form">
+            <div class="space-y-1">
+              <label class="text-[10px] uppercase font-bold tracking-widest text-primary px-1" for="v-name">Nombre Completo</label>
+              <input class="w-full bg-[#12121A] border border-primary/20 rounded-xl px-4 py-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-neutral-600 transition-all" id="v-name" placeholder="Ej: Juan Pérez" required type="text"/>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] uppercase font-bold tracking-widest text-primary px-1" for="v-phone">Teléfono WhatsApp</label>
+              <input class="w-full bg-[#12121A] border border-primary/20 rounded-xl px-4 py-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-neutral-600 transition-all" id="v-phone" placeholder="Ej: +506 8888-8888" required type="tel"/>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] uppercase font-bold tracking-widest text-primary px-1" for="v-email">Correo Electrónico</label>
+              <input class="w-full bg-[#12121A] border border-primary/20 rounded-xl px-4 py-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-neutral-600 transition-all" id="v-email" placeholder="ejemplo@correo.com" type="email"/>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] uppercase font-bold tracking-widest text-primary px-1" for="v-source">¿Cómo nos conociste?</label>
+              <select class="w-full bg-[#12121A] border border-primary/20 rounded-xl px-4 py-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="v-source">
+                <option value="amigo">Por un amigo</option>
+                <option value="redes sociales">Redes Sociales</option>
+                <option value="transmisión en vivo">Transmisión en vivo</option>
+                <option value="calle/invitación">Calle / Invitación</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <button class="w-full bg-primary text-black font-bold py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs active:scale-95 transition-all" type="submit" id="v-submit-btn">
+              <span>REGISTRARME</span>
+              <div class="loading-spinner hidden" id="v-loader"></div>
+            </button>
+          </form>
+
+          <!-- Registered Check Panel -->
+          <div class="text-center pt-4 border-t border-primary/10">
+            <button onclick="promptQuickLogin()" class="text-xs text-primary/80 hover:text-primary hover:underline font-semibold uppercase tracking-wider">
+              Ya estoy registrado
+            </button>
+          </div>
+
+          <!-- Welcome Screen (Shown after success) -->
+          <div id="welcome-panel" class="hidden glass-card p-6 rounded-2xl text-center space-y-4 animate-fadeIn">
+            <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto text-3xl">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-lg font-headline text-primary" id="welcome-title">¡Bienvenido!</h3>
+            <p class="text-xs text-on-surface-variant leading-relaxed" id="welcome-msg">Tus datos han sido registrados con éxito. Ahora puedes realizar tus peticiones de oración sin necesidad de rellenar datos.</p>
+            <div class="bg-[#0A0A0F] p-4 rounded-xl text-left text-xs space-y-2 border border-primary/10">
+              <p><strong>Registrado como:</strong> <span id="reg-name-info">-</span></p>
+              <p><strong>Teléfono:</strong> <span id="reg-phone-info">-</span></p>
+            </div>
+            <button onclick="clearMemberSession()" class="text-neutral-500 hover:text-error text-xs underline block mx-auto">
+              Cerrar sesión / Registrar otro usuario
+            </button>
+          </div>
+
+        </div>
+      </section>
+      
+      <!-- 3. Oración View -->
+      <section class="view-screen" id="view-prayer">
+        <div class="px-6 py-6 space-y-6">
+          
+          <!-- Biblical Verse -->
+          <div class="glass-card p-5 rounded-2xl border-l-4 border-primary">
+            <p class="text-xs italic text-on-surface leading-relaxed mb-2">"Todo lo que pidáis en oración, creed que ya lo habéis recibido, y os será concedido."</p>
+            <p class="text-primary font-headline text-[10px] text-right">— Marcos 11:24</p>
+          </div>
+
+          <!-- Access Check Block -->
+          <div id="prayer-blocked-panel" class="glass-card p-6 rounded-2xl text-center space-y-4">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto text-xl">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">Identificación Requerida</h3>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Para enviar peticiones de oración o testimonios al altar, regístrate primero en la sección "Soy Nuevo".</p>
+            <button onclick="showView('newhere')" class="bg-primary text-black font-bold py-2.5 px-6 rounded-xl text-xs hover:brightness-110 active:scale-95 transition-all">
+              IR A REGISTRARME
+            </button>
+          </div>
+
+          <!-- Prayer Request Active Screen -->
+          <div id="prayer-active-panel" class="hidden space-y-6">
+            <!-- Tabs -->
+            <div class="flex gap-2">
+              <button class="flex-1 py-3 rounded-xl font-bold text-xs transition-all bg-primary text-black" id="tab-petition" onclick="switchPrayerTab('petition')">PETICIÓN</button>
+              <button class="flex-1 py-3 rounded-xl font-bold text-xs transition-all bg-surface border border-primary/10 text-on-surface-variant" id="tab-testimony" onclick="switchPrayerTab('testimony')">TESTIMONIO</button>
+            </div>
+
+            <!-- Form -->
+            <form class="space-y-4" id="prayer-form">
+              <div class="space-y-1">
+                <label class="text-[10px] uppercase font-bold tracking-widest text-primary px-1" for="p-title">Título de la petición</label>
+                <input class="w-full bg-[#12121A] border border-primary/20 rounded-xl px-4 py-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-neutral-600 transition-all" id="p-title" placeholder="Ej: Sanidad física" required type="text"/>
+              </div>
+              <div class="space-y-1" id="p-category-container">
+                <label class="text-[10px] uppercase font-bold tracking-widest text-primary px-1" for="p-category">Categoría</label>
+                <select class="w-full bg-[#12121A] border border-primary/20 rounded-xl px-4 py-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="p-category">
+                  <option value="Salud">Salud</option>
+                  <option value="Familia/Matrimonio">Familia / Matrimonio</option>
+                  <option value="Económico">Económico</option>
+                  <option value="Trabajo/Estudios">Trabajo / Estudios</option>
+                  <option value="Espiritual">Espiritual</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] uppercase font-bold tracking-widest text-primary px-1" for="prayer-text">Descripción detallada</label>
+                <textarea class="w-full bg-[#12121A] border border-primary/20 rounded-xl px-4 py-4 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-neutral-600 min-h-[140px]" id="prayer-text" placeholder="Escribe aquí tu petición..." required></textarea>
+              </div>
+              <button class="w-full bg-primary text-black font-bold py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs active:scale-95 transition-all" type="submit" id="p-submit-btn">
+                <span id="p-submit-text">ENVIAR PETICIÓN</span>
+                <div class="loading-spinner hidden" id="p-loader"></div>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+      
+      <!-- 4. Contacto View -->
+      <section class="view-screen" id="view-contact">
+        <div class="px-6 py-6 space-y-6">
+          <h2 class="text-2xl text-primary font-headline text-center">Contacto</h2>
+          
+          <!-- Contact Options Grid -->
+          <div class="grid grid-cols-2 gap-3">
+            <a class="glass-card p-4 rounded-xl flex flex-col items-center justify-center text-center gap-2 border-green-500/20 hover:bg-green-500/5 transition-colors" href="https://wa.me/50688239565" target="_blank">
+              <div class="w-10 h-10 bg-green-500/10 text-green-500 rounded-full flex items-center justify-center text-lg">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <span class="text-xs font-bold text-white">WhatsApp</span>
+              <span class="text-[9px] text-on-surface-variant font-medium" id="contact_phone_el">+506 8823-9565</span>
+            </a>
+            
+            <a class="glass-card p-4 rounded-xl flex flex-col items-center justify-center text-center gap-2 border-primary/20 hover:bg-primary/5 transition-colors" href="mailto:info@masquevencedorescr.org">
+              <div class="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center text-lg">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <span class="text-xs font-bold text-white">Email</span>
+              <span class="text-[8px] text-on-surface-variant font-medium truncate w-full" id="contact_email_el">info@masquevencedorescr.org</span>
+            </a>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="glass-card p-5 rounded-2xl">
+            <h3 class="text-sm text-primary mb-4 font-headline uppercase tracking-wider">Escríbenos directamente</h3>
+            <form class="space-y-4" id="contact-form">
+              <div class="grid grid-cols-2 gap-3">
+                <input class="w-full bg-[#0A0A0F] border border-primary/20 rounded-xl px-3 py-2.5 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-neutral-600 transition-all" id="c-name" placeholder="Tu nombre" required type="text"/>
+                <input class="w-full bg-[#0A0A0F] border border-primary/20 rounded-xl px-3 py-2.5 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-neutral-600 transition-all" id="c-email" placeholder="Tu email" required type="email"/>
+              </div>
+              <select class="w-full bg-[#0A0A0F] border border-primary/20 rounded-xl px-3 py-2.5 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="c-subject">
+                <option value="Consulta General">Consulta General</option>
+                <option value="Solicitud de Oración">Solicitud de Oración</option>
+                <option value="Quiero que me visiten">Quiero que me visiten</option>
+                <option value="Quiero servir en un ministerio">Quiero servir en un ministerio</option>
+                <option value="Bautismo">Bautismo</option>
+                <option value="Invitación al Apóstol">Invitación al Apóstol</option>
+                <option value="Otro">Otro</option>
+              </select>
+              <textarea class="w-full bg-[#0A0A0F] border border-primary/20 rounded-xl px-3 py-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-neutral-600 min-h-[90px]" id="c-message" placeholder="Tu mensaje..." required></textarea>
+              <button class="w-full bg-primary text-black font-bold py-3 rounded-xl flex items-center justify-center gap-2 text-xs active:scale-95 transition-all" type="submit" id="c-submit-btn">
+                <span>ENVIAR MENSAJE</span>
+                <div class="loading-spinner hidden" id="c-loader"></div>
+              </button>
+            </form>
+          </div>
+
+          <!-- Social Links -->
+          <div class="flex justify-center gap-6 py-2 text-xl">
+            <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+
+          <!-- Map Frame -->
+          <div class="rounded-xl overflow-hidden h-40 border border-primary/10 relative">
+            <iframe title="Zion Quepos Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3935.5398246416047!2d-84.1594954!3d9.4312678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa16046e7f225bf%3A0xe1adbf0f2b3e8de6!2sEstadio%20Municipal%20de%20Quepos!5e0!3m2!1ses!2scr!4v1700000000000" class="w-full h-full border-0 brightness-75" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+        </div>
+      </section>
+      
+      <!-- 5. Esto es Zion View -->
+      <section class="view-screen" id="view-zion">
+        <div class="px-5 py-4 space-y-6">
+          
+          <!-- Section Intro -->
+          <div class="text-center space-y-1.5">
+            <h2 class="text-2xl text-primary font-headline tracking-wider">Nuestra Identidad</h2>
+            <p class="text-xs text-on-surface-variant italic">"El Lugar de Su Presencia"</p>
+          </div>
+
+          <!-- History Timeline -->
+          <div class="glass-card p-5 rounded-2xl space-y-4">
+            <h3 class="text-sm text-primary font-headline uppercase tracking-wider mb-2">Nuestra Historia</h3>
+            <div class="space-y-6 relative before:absolute before:left-3 before:top-2 before:h-[90%] before:w-[1px] before:bg-primary/20">
+              <div class="pl-8 relative">
+                <div class="absolute left-[9.5px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary-color)]"></div>
+                <p class="text-xs font-bold text-white">2005</p>
+                <p class="text-[11px] text-on-surface-variant">Fundación de la iglesia y construcción del templo en Quepos, Costa Rica.</p>
+              </div>
+              <div class="pl-8 relative">
+                <div class="absolute left-[9.5px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary/60"></div>
+                <p class="text-xs font-bold text-white">2025</p>
+                <p class="text-[11px] text-on-surface-variant">Cambio de nombre de "Más que Vencedores Quepos" a ZION: El Lugar de su Presencia.</p>
+              </div>
+              <div class="pl-8 relative">
+                <div class="absolute left-[9.5px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary-color)]"></div>
+                <p class="text-xs font-bold text-white">2026</p>
+                <p class="text-[11px] text-on-surface-variant font-semibold">21 años de fundación, ministerio activo y crecimiento constante.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pastors & Leaders Bio -->
+          <div class="glass-card p-5 rounded-2xl space-y-3">
+            <h3 class="text-sm text-primary font-headline uppercase tracking-wider mb-1" id="about_bioTitle_el">Apóstol Andrey</h3>
+            <p class="text-xs italic text-primary leading-relaxed border-l-2 border-primary/50 pl-3" id="about_bioQuote_el">"A Dios se le ama, se le honra y se le sirve. Avivando a una generación con fe y propósito."</p>
+            <div class="text-[11px] text-on-surface-variant leading-relaxed space-y-3 whitespace-pre-line" id="about_bioBody_el">
+              <!-- JS Injected Bio text -->
+            </div>
+          </div>
+
+          <!-- Platforms RUAH / AVIVA -->
+          <div class="space-y-4">
+            <h3 class="text-sm text-primary font-headline uppercase tracking-wider">Plataformas Ministeriales</h3>
+            
+            <div class="glass-card p-4 rounded-xl space-y-1">
+              <h4 class="text-xs font-bold text-white">Iglesia ZION</h4>
+              <p class="text-[10px] text-on-surface-variant leading-relaxed">Quepos, Costa Rica. Familia de fe, adoración e intercesión profética.</p>
+            </div>
+            
+            <div class="glass-card p-4 rounded-xl space-y-1">
+              <h4 class="text-xs font-bold text-white">Congreso AVIVA</h4>
+              <p class="text-[10px] text-on-surface-variant leading-relaxed">Gran convocatoria nacional de fe, avivamiento y propósito para equipar líderes.</p>
+            </div>
+
+            <!-- RUAH platform -->
+            <div class="glass-card p-5 rounded-xl border border-primary/20 space-y-3">
+              <div class="flex justify-between items-center">
+                <h4 class="text-xs font-bold text-primary font-headline">Instituto Bíblico RUAH</h4>
+                <span class="text-[9px] bg-primary/10 text-primary border border-primary/30 px-2 py-0.5 rounded font-bold">רוּחַ</span>
+              </div>
+              <p class="text-[10px] text-on-surface-variant leading-relaxed">Formación ministerial intensiva de 24 meses (6 cuatrimestres). Mentorías personalizadas, clases teóricas y prácticas en vivo.</p>
+              <div class="space-y-1">
+                <span class="text-[9px] uppercase tracking-wider text-primary font-bold">Pilares Formativos:</span>
+                <ul class="grid grid-cols-2 gap-x-2 gap-y-1 text-[9px] text-on-surface-variant/90 list-disc list-inside">
+                  <li>Liderazgo</li>
+                  <li>Palabra y doctrina</li>
+                  <li>Carácter espiritual</li>
+                  <li>Visión y proyectos</li>
+                  <li>Comunicación</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ministries Grid -->
+          <div class="space-y-3">
+            <h3 class="text-sm text-primary font-headline uppercase tracking-wider">Nuestros Ministerios</h3>
+            <div id="about-ministries-grid" class="grid grid-cols-2 gap-2 text-center text-xs">
+              <!-- JS Injected Grid items -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+      
+      <!-- 6. Ofrenda View -->
+      <section class="view-screen" id="view-giving">
+        <div class="px-6 py-8 flex flex-col items-center space-y-6">
+          
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center border border-primary/20">
+            <i class="fa-solid fa-heart-pulse text-primary text-3xl"></i>
+          </div>
+          
+          <div class="text-center space-y-2 max-w-xs">
+            <h2 class="text-2xl text-primary font-headline">Adora con tus Bienes</h2>
+            <p class="text-on-surface-variant text-[11px] leading-relaxed">Tu generosidad sostiene las misiones y la siembra del Evangelio en Quepos y el mundo.</p>
+          </div>
+
+          <!-- SINPE Card -->
+          <div class="w-full glass-card p-6 rounded-2xl border border-primary/20 flex flex-col items-center space-y-4 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-28 h-28 bg-primary/5 rounded-full blur-xl pointer-events-none"></div>
+            
+            <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-primary">SINPE MÓVIL</span>
+            
+            <div class="text-3xl font-headline text-white tracking-widest pulse-sinpe" id="sinpe-number-label">8823-9565</div>
+            
+            <p class="text-[10px] text-on-surface-variant">A nombre de: <strong class="text-white" id="sinpe-name-label">Iglesia ZION</strong></p>
+
+            <button onclick="copySinpeNumber()" class="w-full bg-primary text-black py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all shadow-md shadow-primary/10">
+              <i class="fa-solid fa-copy"></i> COPIAR NÚMERO
+            </button>
+          </div>
+
+          <!-- Steps -->
+          <div class="w-full text-xs space-y-3">
+            <h3 class="font-bold text-white uppercase text-[10px] tracking-wider">Instrucciones de Transferencia</h3>
+            <ol class="space-y-2 text-on-surface-variant text-[11px] list-decimal list-inside pl-1 leading-relaxed">
+              <li>Ingresa a la app de tu banco favorito en Costa Rica.</li>
+              <li>Busca la opción de transferencia por <strong>SINPE Móvil</strong>.</li>
+              <li>Registra el número <strong class="text-white">8823-9565</strong>.</li>
+              <li>Confirma que el destinatario sea <strong class="text-white">Iglesia ZION</strong>.</li>
+              <li>Envíanos el comprobante usando el enlace a continuación.</li>
+            </ol>
+          </div>
+
+          <!-- Confirmation WA -->
+          <a id="giving-confirm-wa-btn" class="w-full flex items-center justify-center gap-2 border border-green-500/30 bg-green-500/5 hover:bg-green-500/10 text-green-500 py-3 rounded-xl font-bold text-xs transition-all active:scale-95" href="https://wa.me/50688239565?text=Acabo%20de%20realizar%20mi%20ofrenda" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> CONFIRMAR POR WHATSAPP
+          </a>
+
+          <!-- Giving Biblical Verse -->
+          <div class="text-center italic text-neutral-500 text-[10px] max-w-xs pt-4 border-t border-primary/5 w-full leading-relaxed" id="giving_sinpeVerse_el">
+            "Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque Dios ama al dador alegre." — 2 Corintios 9:7
+          </div>
+
+        </div>
+      </section>
+      
+      <!-- 7. En Vivo View -->
+      <section class="view-screen" id="view-live">
+        <div class="px-5 py-4 space-y-6">
+          
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl text-primary font-headline tracking-widest">En Vivo</h2>
+            <div id="live-status-badge" class="hidden flex items-center gap-2 bg-error-container text-error px-3.5 py-1 rounded-full text-[9px] font-bold">
+              <span class="w-1.5 h-1.5 bg-error rounded-full shadow-[0_0_8px_#ffb4ab] animate-ping"></span>
+              TRANSMITIENDO AHORA
+            </div>
+            <div id="offline-status-badge" class="flex items-center gap-2 bg-neutral-800 text-neutral-400 px-3.5 py-1 rounded-full text-[9px] font-bold">
+              SIN TRANSMISIÓN ACTIVA
+            </div>
+          </div>
+
+          <!-- Live Players -->
+          <div class="space-y-6">
+            
+            <!-- YouTube Stream -->
+            <div class="space-y-2">
+              <span class="text-error font-bold uppercase text-[10px] tracking-widest flex items-center gap-1.5">
+                <i class="fa-brands fa-youtube text-sm"></i> YouTube Live
+              </span>
+              <div class="aspect-video w-full rounded-2xl overflow-hidden bg-neutral-900 border border-white/5 relative" id="youtube-embed-container">
+                <!-- Fallback / Embed -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-neutral-600 text-xs bg-neutral-950 p-4 text-center">
+                  <i class="fa-brands fa-youtube text-4xl mb-2"></i>
+                  <p class="uppercase font-bold text-[10px] tracking-wider text-neutral-500">Transmisión Desconectada</p>
+                  <p class="text-[9px] text-neutral-600 mt-1">Conéctate los domingos a las 10:00 AM</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Facebook Stream -->
+            <div class="space-y-2">
+              <span class="text-sky-500 font-bold uppercase text-[10px] tracking-widest flex items-center gap-1.5">
+                <i class="fa-brands fa-facebook text-sm"></i> Facebook Live
+              </span>
+              <div class="aspect-video w-full rounded-2xl overflow-hidden bg-neutral-900 border border-white/5 relative" id="facebook-embed-container">
+                <!-- Fallback / Embed -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-neutral-600 text-xs bg-neutral-950 p-4 text-center">
+                  <i class="fa-brands fa-facebook text-4xl mb-2"></i>
+                  <p class="uppercase font-bold text-[10px] tracking-wider text-neutral-500">Facebook Live Offline</p>
+                  <p class="text-[9px] text-neutral-600 mt-1">Sintoniza desde nuestra página de Facebook</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Upcoming Streams -->
+          <div class="glass-card p-4 rounded-xl space-y-3 text-xs">
+            <h3 class="font-bold text-white uppercase text-[10px] tracking-wider">Horario de Transmisiones</h3>
+            <div class="space-y-2 text-on-surface-variant text-[11px]">
+              <div class="flex justify-between border-b border-white/5 pb-1.5">
+                <span>Domingos (Culto de Celebración)</span>
+                <span class="text-primary font-bold">10:00 AM</span>
+              </div>
+              <div class="flex justify-between border-b border-white/5 pb-1.5">
+                <span>Sábados (Culto de Avivamiento)</span>
+                <span class="text-primary font-bold">7:00 PM</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Miércoles (Red de Jóvenes)</span>
+                <span class="text-primary font-bold">6:00 PM</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+      
+      <!-- 8. Especiales View -->
+      <section class="view-screen" id="view-special">
+        <div class="px-5 py-4 space-y-6">
+          
+          <h2 class="text-xl text-primary font-headline tracking-widest text-center">Especiales</h2>
+
+          <!-- Congreso AVIVA Card -->
+          <div class="glass-card p-5 rounded-2xl border border-primary/20 space-y-4">
+            <div class="text-center space-y-1">
+              <span class="bg-primary/10 border border-primary/30 text-primary text-[8px] uppercase tracking-widest font-bold px-2 py-0.5 rounded">Congreso Anual</span>
+              <h3 class="text-lg font-headline text-white mt-1.5" id="special_avivaTitle_el">Congreso AVIVA 2026</h3>
+              <p class="text-xs text-primary font-semibold italic" id="special_avivaSubtitle_el">"Aviva el fuego en tu generación"</p>
+            </div>
+            
+            <p class="text-[11px] text-on-surface-variant/90 leading-relaxed text-center" id="special_avivaDesc_el">Tres días de presencia, palabra y comunión. Una experiencia que enciende el corazón y forma líderes para esta hora.</p>
+            
+            <div class="bg-black/30 p-3 rounded-xl text-center text-[10px] text-on-surface-variant border border-white/5" id="special_avivaDetails_el">
+              3 días intensivos de ministración · 8 invitados especiales · Iglesia ZION, Quepos · Costa Rica
+            </div>
+
+            <a id="special-aviva-register" class="w-full flex items-center justify-center bg-primary text-black font-bold py-2.5 rounded-xl text-xs hover:brightness-110 active:scale-95 transition-all shadow-md shadow-primary/10" href="#" target="_blank">
+              REGISTRARME GRATIS
+            </a>
+            <p class="text-center text-[9px] text-neutral-500">Inscripción gratuita · Cupos limitados</p>
+          </div>
+
+          <!-- Invitations to Apostle -->
+          <div class="glass-card p-5 rounded-2xl space-y-3">
+            <h3 class="text-sm text-primary font-headline uppercase tracking-wider">Invitaciones al Apóstol</h3>
+            <p class="text-[11px] text-on-surface-variant leading-relaxed" id="special_apostleInviteText_el">El Apóstol Andrey ministra regularmente en iglesias, congresos, conferencias, escuelas ministeriales, retiros y eventos especiales. Si desea extender una invitación, complete el formulario o comuníquese con nuestro equipo.</p>
+            <button onclick="openApostleInvitationModal()" class="w-full border border-primary/20 bg-primary/5 text-primary font-bold py-2.5 rounded-xl text-xs hover:bg-primary/15 transition-all">
+              ENVIAR SOLICITUD DE INVITACIÓN
+            </button>
+          </div>
+
+          <!-- Blog section -->
+          <div class="space-y-4">
+            <h3 class="text-sm text-primary font-headline uppercase tracking-wider">Lo que el Espíritu está diciendo</h3>
+            <div id="blog-posts-container" class="space-y-4">
+              <!-- JS Injected Blog posts -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+      
+      <!-- Admin & Control Panel View -->
+      <section class="view-screen" id="view-admin">
+        <div class="px-6 py-6">
+          
+          <!-- Admin Login -->
+          <div id="admin-login-block" class="py-10 space-y-6">
+            <h2 class="text-xl text-primary font-headline text-center">Acceso Consola Admin</h2>
+            <form id="admin-login-form" class="glass-card p-6 rounded-2xl border border-primary/20 shadow-2xl space-y-4">
+              <div class="space-y-1">
+                <label class="text-[10px] text-primary uppercase font-bold tracking-widest px-1">Código de Acceso</label>
+                <input class="w-full bg-[#0A0A0F] border border-primary/20 rounded-xl px-4 py-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="admin-pass-input" placeholder="Código Secreto" type="password" required/>
+              </div>
+              <button class="w-full bg-primary text-black font-bold py-3 rounded-xl text-xs active:scale-95 transition-all" type="submit">
+                ACCEDER
+              </button>
+            </form>
+          </div>
+
+          <!-- Admin Panel Consola -->
+          <div id="admin-panel" class="hidden space-y-6">
+            <div class="flex justify-between items-center border-b border-primary/20 pb-3">
+              <h2 class="text-lg text-primary font-headline">Consola de Control</h2>
+              <button class="text-xs text-error font-bold uppercase tracking-wider" onclick="logoutAdmin()">Salir</button>
+            </div>
+
+            <!-- Dashboard Sub-Tabs -->
+            <div class="flex flex-wrap gap-1 mb-4">
+              <button onclick="switchAdminTab('content')" class="admin-tab-btn active px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-wider uppercase transition-all bg-primary text-black">Contenido</button>
+              <button onclick="switchAdminTab('streams')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-wider uppercase transition-all bg-surface border border-primary/10 text-on-surface-variant">Live</button>
+              <button onclick="switchAdminTab('members')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-wider uppercase transition-all bg-surface border border-primary/10 text-on-surface-variant">Miembros</button>
+              <button onclick="switchAdminTab('prayers')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-wider uppercase transition-all bg-surface border border-primary/10 text-on-surface-variant">Altar</button>
+              <button onclick="switchAdminTab('messages')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-wider uppercase transition-all bg-surface border border-primary/10 text-on-surface-variant">Mensajes</button>
+              <button onclick="switchAdminTab('blog')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-wider uppercase transition-all bg-surface border border-primary/10 text-on-surface-variant">Blog</button>
+            </div>
+
+            <!-- TAB A: CONTENT EDITOR -->
+            <div id="admin-tab-content" class="admin-tab-view space-y-4">
+              <h3 class="text-xs font-bold text-primary uppercase tracking-widest">Editor de Textos & Estilos</h3>
+              <form id="site-content-editor-form" class="space-y-4">
+                
+                <!-- Theme Colors -->
+                <div class="bg-black/30 p-3 rounded-xl space-y-3 border border-white/5">
+                  <span class="text-[9px] uppercase tracking-wider text-primary font-bold">Colores del Tema</span>
+                  <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div>
+                      <label class="block text-[9px] text-neutral-500 mb-1">Color Principal (Acento)</label>
+                      <input type="color" class="w-full h-8 bg-transparent border-0 rounded cursor-pointer" id="editor-theme-primary" name="theme_primaryColor"/>
+                    </div>
+                    <div>
+                      <label class="block text-[9px] text-neutral-500 mb-1">Fondo de Tarjetas</label>
+                      <input type="color" class="w-full h-8 bg-transparent border-0 rounded cursor-pointer" id="editor-theme-card" name="theme_cardBg"/>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Hero Section Texts -->
+                <div class="bg-black/30 p-3 rounded-xl space-y-3 border border-white/5">
+                  <span class="text-[9px] uppercase tracking-wider text-primary font-bold">Pantalla Inicio (Hero)</span>
+                  <div class="space-y-2">
+                    <input class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="Badge animado" name="home_badgeText"/>
+                    <input class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="Título Hero" name="home_heroTitle"/>
+                    <textarea class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="Subtítulo Hero" name="home_heroSubtitle" rows="2"></textarea>
+                  </div>
+                </div>
+
+                <!-- Bio Apostle -->
+                <div class="bg-black/30 p-3 rounded-xl space-y-3 border border-white/5">
+                  <span class="text-[9px] uppercase tracking-wider text-primary font-bold">Biografía del Apóstol</span>
+                  <div class="space-y-2">
+                    <input class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="Título Bio" name="about_bioTitle"/>
+                    <input class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="Cita Clave" name="about_bioQuote"/>
+                    <textarea class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="Contenido de Biografía" name="about_bioBody" rows="6"></textarea>
+                  </div>
+                </div>
+
+                <!-- Giving Setup -->
+                <div class="bg-black/30 p-3 rounded-xl space-y-3 border border-white/5">
+                  <span class="text-[9px] uppercase tracking-wider text-primary font-bold">Ofrenda & SINPE</span>
+                  <div class="space-y-2">
+                    <input class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="Número SINPE" name="giving_sinpeNumber"/>
+                    <input class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="A nombre de" name="giving_sinpeName"/>
+                    <textarea class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="Versículo Ofrenda" name="giving_sinpeVerse" rows="2"></textarea>
+                  </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="bg-black/30 p-3 rounded-xl space-y-3 border border-white/5">
+                  <span class="text-[9px] uppercase tracking-wider text-primary font-bold">Datos de Contacto</span>
+                  <div class="space-y-2">
+                    <input class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="Email Ministerio" name="contact_email"/>
+                    <input class="w-full bg-[#0A0A0F] border border-primary/10 rounded-lg p-2 text-xs text-on-surface" placeholder="WhatsApp / Teléfono" name="contact_phone"/>
+                  </div>
+                </div>
+
+                <button class="w-full bg-primary text-black font-bold py-3 rounded-xl text-xs" type="submit">
+                  GUARDAR CAMBIOS EN WEB
+                </button>
+              </form>
+            </div>
+
+            <!-- TAB B: STREAM MANAGER -->
+            <div id="admin-tab-streams" class="admin-tab-view hidden space-y-4">
+              <h3 class="text-xs font-bold text-primary uppercase tracking-widest">Configuración En Vivo</h3>
+              <form id="stream-settings-form" class="space-y-4 glass-card p-4 rounded-xl">
+                <div class="flex items-center justify-between pb-2 border-b border-white/5">
+                  <span class="text-xs font-semibold text-white">Transmisión Activa</span>
+                  <input type="checkbox" id="live-config-active" class="rounded border-primary/30 text-primary focus:ring-primary w-5 h-5 bg-[#0A0A0F]"/>
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[10px] text-neutral-500 font-bold">ID Video YouTube Live</label>
+                  <input class="w-full bg-[#0A0A0F] border border-primary/20 rounded-lg p-2 text-xs text-on-surface" id="live-config-yt" placeholder="pX9-J-fU4XQ" type="text"/>
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[10px] text-neutral-500 font-bold">URL Video Facebook Live</label>
+                  <input class="w-full bg-[#0A0A0F] border border-primary/20 rounded-lg p-2 text-xs text-on-surface" id="live-config-fb" placeholder="https://..." type="text"/>
+                </div>
+                <button class="w-full bg-primary text-black font-bold py-2.5 rounded-xl text-xs" type="submit">
+                  ACTUALIZAR LIVE
+                </button>
+              </form>
+            </div>
+
+            <!-- TAB C: MEMBER MANAGER -->
+            <div id="admin-tab-members" class="admin-tab-view hidden space-y-4">
+              <h3 class="text-xs font-bold text-primary uppercase tracking-widest">Registro de Miembros</h3>
+              <div id="admin-members-list" class="space-y-2">
+                <!-- JS Injected members -->
+              </div>
+            </div>
+
+            <!-- TAB D: ALTAR PRAYERS -->
+            <div id="admin-tab-prayers" class="admin-tab-view hidden space-y-4">
+              <h3 class="text-xs font-bold text-primary uppercase tracking-widest">Peticiones de Oración</h3>
+              <div id="admin-prayers-list" class="space-y-3">
+                <!-- JS Injected prayers -->
+              </div>
+            </div>
+
+            <!-- TAB E: CONTACT MESSAGES -->
+            <div id="admin-tab-messages" class="admin-tab-view hidden space-y-4">
+              <h3 class="text-xs font-bold text-primary uppercase tracking-widest">Bandeja de Mensajes</h3>
+              <div id="admin-messages-list" class="space-y-3">
+                <!-- JS Injected messages -->
+              </div>
+            </div>
+
+            <!-- TAB F: BLOG MANAGER -->
+            <div id="admin-tab-blog" class="admin-tab-view hidden space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="text-xs font-bold text-primary uppercase tracking-widest">Entradas del Blog</h3>
+                <button onclick="openBlogCreateForm()" class="bg-primary text-black font-bold px-3 py-1 rounded text-[9px] uppercase">Nuevo Post</button>
+              </div>
+              
+              <!-- Post Form -->
+              <form id="admin-blog-post-form" class="hidden glass-card p-4 rounded-xl space-y-3">
+                <h4 id="blog-form-title" class="text-xs font-bold text-primary uppercase">Nueva Publicación</h4>
+                <input type="hidden" id="blog-post-id"/>
+                <input class="w-full bg-[#0A0A0F] border border-primary/20 rounded-lg p-2 text-xs text-on-surface" id="blog-form-headline" placeholder="Título" required type="text"/>
+                <input class="w-full bg-[#0A0A0F] border border-primary/20 rounded-lg p-2 text-xs text-on-surface" id="blog-form-excerpt" placeholder="Resumen corto" type="text"/>
+                <textarea class="w-full bg-[#0A0A0F] border border-primary/20 rounded-lg p-2 text-xs text-on-surface" id="blog-form-body" placeholder="Contenido del post" required rows="4"></textarea>
+                <div class="flex gap-2">
+                  <button type="submit" class="flex-1 bg-primary text-black font-bold py-2 rounded text-xs">Guardar</button>
+                  <button type="button" onclick="cancelBlogForm()" class="flex-1 bg-neutral-800 text-neutral-400 py-2 rounded text-xs">Cancelar</button>
+                </div>
+              </form>
+
+              <div id="admin-blog-list" class="space-y-2">
+                <!-- JS Injected list -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- Bottom Navigation Bar (8 items) -->
+    <nav class="h-20 bg-black/90 backdrop-blur-xl border-t border-white/5 flex items-center justify-between px-1.5 pb-4 z-40 relative">
+      <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/80 active-nav-item w-10 h-12 relative" id="nav-home" onclick="showView('home')">
+        <i class="fa-solid fa-house text-sm"></i>
+        <span class="text-[7.5px] uppercase font-bold tracking-tight">Inicio</span>
+      </button>
+      <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/80 w-10 h-12 relative" id="nav-newhere" onclick="showView('newhere')">
+        <i class="fa-solid fa-user-plus text-sm"></i>
+        <span class="text-[7.5px] uppercase font-bold tracking-tight">Nuevo</span>
+      </button>
+      <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/80 w-10 h-12 relative" id="nav-prayer" onclick="showView('prayer')">
+        <i class="fa-solid fa-hands-praying text-sm"></i>
+        <span class="text-[7.5px] uppercase font-bold tracking-tight">Orar</span>
+      </button>
+      <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/80 w-10 h-12 relative" id="nav-contact" onclick="showView('contact')">
+        <i class="fa-solid fa-message text-sm"></i>
+        <span class="text-[7.5px] uppercase font-bold tracking-tight">Contacto</span>
+      </button>
+      <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/80 w-10 h-12 relative" id="nav-zion" onclick="showView('zion')">
+        <i class="fa-solid fa-church text-sm"></i>
+        <span class="text-[7.5px] uppercase font-bold tracking-tight">Zion</span>
+      </button>
+      <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/80 w-10 h-12 relative" id="nav-giving" onclick="showView('giving')">
+        <i class="fa-solid fa-heart-circle-check text-sm"></i>
+        <span class="text-[7.5px] uppercase font-bold tracking-tight">Ofrenda</span>
+      </button>
+      <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/80 w-10 h-12 relative" id="nav-live" onclick="showView('live')">
+        <i class="fa-solid fa-tower-broadcast text-sm"></i>
+        <span class="text-[7.5px] uppercase font-bold tracking-tight">Vivo</span>
+      </button>
+      <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/80 w-10 h-12 relative" id="nav-special" onclick="showView('special')">
+        <i class="fa-solid fa-star text-sm"></i>
+        <span class="text-[7.5px] uppercase font-bold tracking-tight">Especial</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Apostle Invite Modal (Dialog overlay) -->
+  <dialog id="apostle-invite-dialog" class="bg-transparent backdrop:bg-black/80 w-full max-w-[390px] p-4 outline-none overflow-hidden">
+    <div class="glass-card p-6 rounded-2xl border border-primary/20 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-2 border-b border-primary/10">
+        <h3 class="text-xs font-bold text-primary uppercase font-headline">Invitar al Apóstol Andrey</h3>
+        <button class="text-neutral-500 hover:text-white" onclick="closeApostleInvitationModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="space-y-3" id="apostle-invite-form">
+        <div class="space-y-1">
+          <label class="text-[9px] uppercase tracking-wider text-primary">Iglesia / Organización</label>
+          <input class="w-full bg-[#0A0A0F] border border-primary/15 rounded-lg p-2 text-xs text-on-surface" id="ai-org" required type="text"/>
+        </div>
+        <div class="space-y-1">
+          <label class="text-[9px] uppercase tracking-wider text-primary">Persona de Contacto</label>
+          <input class="w-full bg-[#0A0A0F] border border-primary/15 rounded-lg p-2 text-xs text-on-surface" id="ai-contact" required type="text"/>
+        </div>
+        <div class="space-y-1">
+          <label class="text-[9px] uppercase tracking-wider text-primary">Teléfono & WhatsApp</label>
+          <input class="w-full bg-[#0A0A0F] border border-primary/15 rounded-lg p-2 text-xs text-on-surface" id="ai-phone" required type="tel"/>
+        </div>
+        <div class="space-y-1">
+          <label class="text-[9px] uppercase tracking-wider text-primary">Fecha Propuesta</label>
+          <input class="w-full bg-[#0A0A0F] border border-primary/15 rounded-lg p-2 text-xs text-on-surface" id="ai-date" required type="date"/>
+        </div>
+        <div class="space-y-1">
+          <label class="text-[9px] uppercase tracking-wider text-primary">Detalles del Evento</label>
+          <textarea class="w-full bg-[#0A0A0F] border border-primary/15 rounded-lg p-2 text-xs text-on-surface" id="ai-desc" placeholder="Congreso, aniversario, conferencia..." required rows="3"></textarea>
+        </div>
+        <button class="w-full bg-primary text-black font-bold py-2.5 rounded-xl text-xs mt-2" type="submit" id="ai-submit-btn">
+          ENVIAR SOLICITUD
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Notification Toast Overlay -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-primary text-black px-6 py-2.5 rounded-full font-bold shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300 text-xs"></div>
+
+  <!-- Custom JS Application File -->
+  <script src="js/app.js"></script>
+</body>
+</html>

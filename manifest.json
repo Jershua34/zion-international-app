@@ -1,0 +1,22 @@
+{
+  "name": "Iglesia ZION Quepos",
+  "short_name": "Zion Quepos",
+  "description": "El Lugar de su Presencia. Aplicación móvil de la Iglesia Zion Quepos, Costa Rica.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0A0A0F",
+  "theme_color": "#0A0A0F",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
